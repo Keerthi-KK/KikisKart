@@ -49,7 +49,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         // Find wishlist item and remove it
         const wishlistItems = await queryClient.fetchQuery({
           queryKey: ["/api/wishlist"],
-        });
+        }) as any[];
         const item = wishlistItems.find((item: any) => item.productId === product.id);
         if (item) {
           return apiRequestJson("DELETE", `/api/wishlist/${item.id}`);

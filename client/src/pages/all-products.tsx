@@ -11,8 +11,8 @@ import ProductCard from "@/components/product-card";
 export default function AllProducts() {
   const { searchQuery, setSearchQuery } = useStore();
   const [sortBy, setSortBy] = useState("popularity");
-  const [categoryFilter, setCategoryFilter] = useState("");
-  const [subcategoryFilter, setSubcategoryFilter] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [subcategoryFilter, setSubcategoryFilter] = useState("all");
   const [localSearchQuery, setLocalSearchQuery] = useState("");
 
   const { data: products = [], isLoading } = useQuery<Product[]>({
@@ -22,16 +22,16 @@ export default function AllProducts() {
   // Filter and sort products
   const filteredAndSortedProducts = products
     .filter((product) => {
-      const matchesCategory = !categoryFilter || product.category === categoryFilter;
-      const matchesSubcategory = !subcategoryFilter || product.subcategory === subcategoryFilter;
+      const matchesCategory = categoryFilter === "all" || product.category === categoryFilter;
+      const matchesSubcategory = subcategoryFilter === "all" || product.subcategory === subcategoryFilter;
       const matchesSearch = !localSearchQuery || 
         product.name.toLowerCase().includes(localSearchQuery.toLowerCase()) ||
         product.description.toLowerCase().includes(localSearchQuery.toLowerCase()) ||
-        product.tags.some((tag: string) => tag.toLowerCase().includes(localSearchQuery.toLowerCase()));
+        (product.tags || []).some((tag: string) => tag.toLowerCase().includes(localSearchQuery.toLowerCase()));
       const matchesGlobalSearch = !searchQuery ||
         product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.tags.some((tag: string) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        (product.tags || []).some((tag: string) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
       
       return matchesCategory && matchesSubcategory && matchesSearch && matchesGlobalSearch;
     })
@@ -52,13 +52,13 @@ export default function AllProducts() {
     });
 
   const categories = [
-    { value: "", label: "All Categories" },
+    { value: "all", label: "All Categories" },
     { value: "sarees", label: "Sarees" },
     { value: "accessories", label: "Accessories" },
   ];
 
   const subcategories = [
-    { value: "", label: "All Subcategories" },
+    { value: "all", label: "All Subcategories" },
     // Saree subcategories
     { value: "silk", label: "Silk Sarees" },
     { value: "cotton", label: "Cotton Sarees" },
@@ -80,8 +80,8 @@ export default function AllProducts() {
   ];
 
   const clearFilters = () => {
-    setCategoryFilter("");
-    setSubcategoryFilter("");
+    setCategoryFilter("all");
+    setSubcategoryFilter("all");
     setLocalSearchQuery("");
     setSearchQuery("");
     setSortBy("popularity");
@@ -198,7 +198,7 @@ export default function AllProducts() {
               <p className="text-sm text-gray-600" data-testid="products-count">
                 Showing {filteredAndSortedProducts.length} of {products.length} products
               </p>
-              {(categoryFilter || subcategoryFilter || localSearchQuery || searchQuery) && (
+              {(categoryFilter !== "all" || subcategoryFilter !== "all" || localSearchQuery || searchQuery) && (
                 <Button 
                   variant="ghost" 
                   size="sm" 

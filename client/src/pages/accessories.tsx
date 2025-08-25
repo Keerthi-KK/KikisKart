@@ -7,18 +7,27 @@ import ProductCard from "@/components/product-card";
 
 export default function Accessories() {
   const [location] = useLocation();
-  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const urlParams = new URLSearchParams(window.location.search);
   const subcategory = urlParams.get('subcategory') || '';
   
   const [sortBy, setSortBy] = useState("popularity");
-  const [selectedSubcategory, setSelectedSubcategory] = useState(subcategory);
+  const [selectedSubcategory, setSelectedSubcategory] = useState(subcategory || "all");
 
   const { data: products = [], isLoading } = useQuery<Product[]>({
-    queryKey: ["/api/products", { category: "accessories", subcategory: selectedSubcategory }],
+    queryKey: ["/api/products", "category", "accessories", "subcategory", selectedSubcategory === "all" ? "" : selectedSubcategory],
+    queryFn: async () => {
+      const params = new URLSearchParams({ category: "accessories" });
+      if (selectedSubcategory && selectedSubcategory !== "all") {
+        params.set("subcategory", selectedSubcategory);
+      }
+      const response = await fetch(`/api/products?${params}`);
+      if (!response.ok) throw new Error('Network response was not ok');
+      return response.json();
+    },
   });
 
   const subcategories = [
-    { value: "", label: "All Accessories" },
+    { value: "all", label: "All Accessories" },
     { value: "jumkas", label: "Jumkas" },
     { value: "chains", label: "Invisible Chains" },
     { value: "clips", label: "Hair Clips" },
