@@ -1,0 +1,109 @@
+Build a fashion e-commerce website for **“Kiki’s Kart”** with the tagline
+**“Where Tradition Meets Trend.”** The site must feel elegant, modern,
+and inspired by Indian-ethnic fashion (similar to aykaa.in), but presented
+entirely in English.
+
+ASSETS TO USE
+- Use the provided logo and the brand color palette (deep blue → purple gradient, with supporting blues/cyans).
+- Primary buttons/CTAs must be a gradient from deep blue → purple.
+
+GLOBAL DESIGN
+- Typography: modern serif for headings; clean sans-serif for body.
+- Clean, premium layout with generous spacing, soft shadows, subtle curves.
+- Subtle hover effects on product cards (zoom-in, quick view).
+- Fully responsive for desktop, tablet, and mobile.
+- Sticky header with logo (left), navigation, search bar, wishlist, cart.
+- Footer with links, socials (Instagram, Facebook, WhatsApp), and newsletter.
+- Accessibility: proper color contrast, alt text on images, focus styles.
+- Microinteractions: smooth scrolling, gentle fade/slide on section reveal.
+
+NAVIGATION / MENU
+- **Sarees** (parent category with dropdown)
+   - Silk Sarees
+   - Cotton Sarees
+   - Handloom Sarees
+   - Festive Sarees
+- **Accessories**
+   - Jumkas
+   - Invisible Chains
+   - Hair Clips
+   - Bands
+- About Us
+- Contact
+
+HOMEPAGE SECTIONS (order)
+1) **Hero Banner**
+   - Full-width gradient background (deep blue → violet).
+   - Headline: “Kiki’s Kart”
+   - Tagline: “Where Tradition Meets Trend.”
+   - Primary CTA: **Shop Sarees** (gradient button).
+   - Secondary CTA: **Explore Accessories**
+   - Optional subtle animated motif (flowing saree drape or light festive pattern).
+
+2) **Featured Product Collections (3-up grid)**
+   - Cards for: **Silk Sarees**, **Cotton Sarees**, **Accessories**
+   - Each card: category image, 1–2 line description, “Shop Now” button.
+
+3) **Festival Collections (campaign banner)**
+   - Headline: **Festival Collections**
+   - Subtext: “Celebrate the season with vibrant edits curated for every occasion.”
+   - CTA: **Shop the Collection**
+   - Background: tasteful Indian-inspired patterns/illustrations (floral/mandala),
+     keeping the premium tone.
+
+4) **Best Sellers (product grid)**
+   - 6–9 items with image, name, price, rating stars, “Add to Cart / Wishlist.”
+   - Quick View on hover.
+
+5) **About Us (story block)**
+   - Heading: **Our Story**
+   - 3–4 sentence brand story blending heritage craft with modern style.
+   - Small illustration or silhouette of a saree/jewelry.
+   - CTA: **Read More About Us**
+
+6) **Newsletter + Social Proof**
+   - Short line: “Join Kiki’s Circle for early access to drops & offers.”
+   - Email field + Subscribe button.
+   - Optional customer review snippet carousel.
+
+7) **Footer**
+   - Links: Home | Sarees | Accessories | About | Contact | Shipping | Returns | FAQs
+   - Social icons (Instagram, Facebook, WhatsApp).
+   - Copyright + small brand note.
+
+PRODUCT CARD BEHAVIOR
+- On hover: image zoom, “Quick View,” “Add to Cart,” and “Wishlist.”
+- On mobile: persistent “Add to Cart” and heart icon.
+- Price, variant badges (e.g., “New,” “Bestseller”).
+
+SEARCH & FILTERS
+- Sitewide search from header.
+- Collection pages: filters for Fabric (Silk, Cotton, Handloom), Occasion (Daily, Festive),
+  Color, Price range, Sort (Popularity, Newest, Price Low→High, High→Low).
+
+COPY STARTER TEXT (use/adjust)
+- Hero subline: “Timeless sarees and elegant accessories—crafted to celebrate you.”
+- Featured cards:
+  - Silk Sarees: “Lustrous weaves for unforgettable moments.”
+  - Cotton Sarees: “Breezy comfort, everyday elegance.”
+  - Accessories: “Finish the look with statement accents.”
+- Festival Collections: “From weddings to festive evenings—find your perfect drape.”
+
+STYLE TOKENS
+- Primary gradient: #0B46FF → #5F20B5 (or equivalent deep blue → purple).
+- Supporting accents from the provided palette (rich blue, azure, cyan).
+- Buttons: rounded-xl, bold label, soft shadow.
+- Cards: rounded-2xl, soft shadow, 1px subtle border.
+
+FUNCTIONAL EXTRAS (scaffold even if mocked)
+- Cart drawer/mini-cart.
+- Wishlist (heart icon).
+- Announcement bar (e.g., “Free shipping on orders over ₹999”).
+- SEO: semantic HTML, meta title/description, Open Graph.
+- Analytics placeholder.
+
+DELIVERABLES
+- A complete, responsive homepage using the above structure.
+- Generate placeholder images and sample products for each category.
+- Create routes/sections for “Sarees,” “Accessories,” “About,” and “Contact.”
+- Use the brand assets (logo + colors) consistently across components.
