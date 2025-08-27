@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiki's Kart - Where Tradition Meets Trend</title>
+    <meta name="description" content="Discover elegant sarees and accessories at Kiki's Kart. Where traditional Indian fashion meets modern trends.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: {
+                        50: '#eff6ff',
+                        500: '#0B46FF',
+                        600: '#2563eb',
+                        700: '#1d4ed8'
+                    },
+                    purple: {
+                        500: '#5F20B5',
+                        600: '#7c3aed',
+                        700: '#6d28d9'
+                    },
+                    azure: '#0ea5e9',
+                    cyan: '#06b6d4'
+                },
+                fontFamily: {
+                    'serif': ['Playfair Display', 'serif'],
+                    'sans': ['Inter', 'sans-serif']
+                },
+                animation: {
+                    'fade-in': 'fadeIn 0.6s ease-in-out',
+                    'slide-up': 'slideUp 0.8s ease-out',
+                    'zoom-in': 'zoomIn 0.3s ease-in-out'
+                }
+            }
+        }
+    };
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.95); }
+            to { transform: scale(1); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0B46FF 0%, #5F20B5 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0B46FF 0%, #5F20B5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-image {
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .review-scroll {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .review-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .sticky-header {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 bg-gray-50">
+    
+    <!-- Announcement Bar -->
+    <div class="gradient-bg text-white text-center py-2 text-sm">
+        <p>✨ Free shipping on orders over ₹999 | Use code: TRADITION15 for 15% off</p>
+    </div>
+    
+    <!-- @COMPONENT: Header [sticky navigation with logo, menu, search, wishlist, cart] -->
+    <header class="sticky-header sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <!-- Logo image from provided assets -->
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" alt="Kiki's Kart Logo" class="h-10 w-auto" data-mock="true" data-implementation="Use provided logo asset" />
+                    </div>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <div class="relative group">
+                            <button class="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors duration-200">
+                                Sarees <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div class="absolute left-0 mt-2 w-48 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <div class="py-2">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Silk Sarees</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Cotton Sarees</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Handloom Sarees</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Festive Sarees</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative group">
+                            <button class="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors duration-200">
+                                Accessories <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div class="absolute left-0 mt-2 w-48 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <div class="py-2">
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Jumkas</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Invisible Chains</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Hair Clips</a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Bands</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="#about" class="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors duration-200">About Us</a>
+                        <a href="#contact" class="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors duration-200">Contact</a>
+                    </div>
+                </nav>
+                
+                <!-- Search, Wishlist, Cart -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="Search products..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent" data-mock="true">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                    
+                    <!-- Wishlist -->
+                    <button class="text-gray-700 hover:text-red-500 transition-colors duration-200" data-event="click:openWishlist">
+                        <i class="far fa-heart text-xl"></i>
+                        <span class="sr-only">Wishlist</span>
+                    </button>
+                    
+                    <!-- Cart -->
+                    <button class="text-gray-700 hover:text-primary-500 transition-colors duration-200 relative" data-event="click:openCart">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-primary-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" data-bind="cart.itemCount">2</span>
+                        <span class="sr-only">Shopping Cart</span>
+                    </button>
+                    
+                    <!-- Mobile Menu Toggle -->
+                    <button class="md:hidden text-gray-700 hover:text-primary-500" data-event="click:toggleMobileMenu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+    
+    <!-- @COMPONENT: HeroBanner [main hero section with gradient background and CTAs] -->
+    <section class="gradient-bg text-white py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-fade-in">
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold mb-6" data-mock="true">
+                    Kiki's Kart
+                </h1>
+                <p class="text-xl sm:text-2xl lg:text-3xl font-light mb-4" data-mock="true">
+                    Where Tradition Meets Trend
+                </p>
+                <p class="text-lg opacity-90 mb-8 max-w-2xl mx-auto" data-mock="true">
+                    Timeless sarees and elegant accessories—crafted to celebrate you.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-primary-500 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all duration-200 shadow-lg" data-event="click:navigateToSarees">
+                        Shop Sarees
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-primary-500 transition-all duration-200" data-event="click:navigateToAccessories">
+                        Explore Accessories
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroBanner -->
+    
+    <!-- @COMPONENT: FeaturedCollections [3-card grid for main categories] -->
+    <section class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl lg:text-4xl font-bold text-gray-900 mb-4" data-mock="true">
+                    Featured Collections
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-mock="true">
+                    Discover our handpicked selections that blend traditional craftsmanship with contemporary style
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Silk Sarees -->
+                <div class="group cursor-pointer" data-event="click:navigateToSilkSarees">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <!-- Elegant silk saree display -->
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Luxurious silk sarees collection" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" data-mock="true" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="font-serif text-2xl font-bold mb-2" data-mock="true">Silk Sarees</h3>
+                            <p class="text-sm opacity-90 mb-4" data-mock="true">Lustrous weaves for unforgettable moments</p>
+                            <button class="bg-white text-gray-900 px-6 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200">
+                                Shop Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cotton Sarees -->
+                <div class="group cursor-pointer" data-event="click:navigateToCottonSarees">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <!-- Comfortable cotton saree display -->
+                        <img src="https://pixabay.com/get/gea3f0622a35a1e5502a791ccaaa38f7f55b60ed6885949f0d6cd4bb205bf58b324cb147a3c34b1266d9faf9758085d80a2607f2a38cda7ddd67a403f36a617d9_1280.jpg" alt="Comfortable cotton sarees collection" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" data-mock="true" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="font-serif text-2xl font-bold mb-2" data-mock="true">Cotton Sarees</h3>
+                            <p class="text-sm opacity-90 mb-4" data-mock="true">Breezy comfort, everyday elegance</p>
+                            <button class="bg-white text-gray-900 px-6 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200">
+                                Shop Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessories -->
+                <div class="group cursor-pointer" data-event="click:navigateToAccessories">
+                    <div class="relative overflow-hidden rounded-2xl shadow-lg">
+                        <!-- Traditional jewelry and accessories -->
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Traditional Indian jewelry and accessories" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" data-mock="true" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="font-serif text-2xl font-bold mb-2" data-mock="true">Accessories</h3>
+                            <p class="text-sm opacity-90 mb-4" data-mock="true">Finish the look with statement accents</p>
+                            <button class="bg-white text-gray-900 px-6 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200">
+                                Shop Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedCollections -->
+    
+    <!-- @COMPONENT: FestivalBanner [campaign section with Indian-inspired patterns] -->
+    <section class="py-16 lg:py-24 bg-gradient-to-r from-purple-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                <!-- Festive celebration background -->
+                <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=800" alt="Vibrant festival celebration with traditional decorations" class="w-full h-96 lg:h-[500px] object-cover" data-mock="true" />
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-500/80 to-purple-500/80"></div>
+                
+                <div class="absolute inset-0 flex items-center justify-center text-center text-white">
+                    <div class="max-w-3xl">
+                        <h2 class="font-serif text-3xl lg:text-5xl font-bold mb-6" data-mock="true">
+                            Festival Collections
+                        </h2>
+                        <p class="text-lg lg:text-xl opacity-90 mb-8" data-mock="true">
+                            Celebrate the season with vibrant edits curated for every occasion. From weddings to festive evenings—find your perfect drape.
+                        </p>
+                        <button class="bg-white text-primary-500 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all duration-200 shadow-lg" data-event="click:shopFestivalCollection">
+                            Shop the Collection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FestivalBanner -->
+    
+    <!-- @COMPONENT: BestSellers [product grid with 9 items] -->
+    <section class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl lg:text-4xl font-bold text-gray-900 mb-4" data-mock="true">
+                    Best Sellers
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-mock="true">
+                    Our most loved pieces, chosen by customers who appreciate quality and style
+                </p>
+            </div>
+            
+            <!-- @MAP: bestSellerProducts.map(product => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="product-card group cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <!-- Royal silk saree -->
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" alt="Royal blue silk saree with gold border" class="product-image w-full h-80 object-cover" data-mock="true" />
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full" data-mock="true">Bestseller</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white text-gray-600 hover:text-red-500 p-2 rounded-full shadow-md transition-colors duration-200" data-event="click:addToWishlist">
+                                <i class="far fa-heart text-sm"></i>
+                            </button>
+                        </div>
+                        <!-- Quick Actions on Hover -->
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <div class="space-x-2">
+                                <button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200" data-event="click:quickView">
+                                    Quick View
+                                </button>
+                                <button class="gradient-bg text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity duration-200" data-event="click:addToCart">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2" data-bind="product.name" data-mock="true">Royal Blue Silk Saree</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2" data-bind="product.reviewCount" data-mock="true">(124 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-gray-900" data-bind="product.price" data-mock="true">₹3,999</span>
+                                <span class="text-sm text-gray-500 line-through" data-bind="product.originalPrice" data-mock="true">₹5,999</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium" data-mock="true">33% off</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="product-card group cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <!-- Cotton saree -->
+                        <img src="https://pixabay.com/get/g00089de772b58d210ad31fca28448e32cb7fd83618a2dc1d54712c886ec85ec9e20202e4107d4cdd3fdca792e0f45e236d2b884ef1a7950c0b23e3c7c1ebc9da_1280.jpg" alt="Handwoven cotton saree in natural tones" class="product-image w-full h-80 object-cover" data-mock="true" />
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white text-gray-600 hover:text-red-500 p-2 rounded-full shadow-md transition-colors duration-200" data-event="click:addToWishlist">
+                                <i class="far fa-heart text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <div class="space-x-2">
+                                <button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200" data-event="click:quickView">
+                                    Quick View
+                                </button>
+                                <button class="gradient-bg text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity duration-200" data-event="click:addToCart">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2" data-bind="product.name" data-mock="true">Handwoven Cotton Saree</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2" data-bind="product.reviewCount" data-mock="true">(89 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-gray-900" data-bind="product.price" data-mock="true">₹1,899</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="product-card group cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <!-- Traditional jewelry -->
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" alt="Elegant gold jumka earrings" class="product-image w-full h-80 object-cover" data-mock="true" />
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full" data-mock="true">New</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white text-gray-600 hover:text-red-500 p-2 rounded-full shadow-md transition-colors duration-200" data-event="click:addToWishlist">
+                                <i class="far fa-heart text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <div class="space-x-2">
+                                <button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200" data-event="click:quickView">
+                                    Quick View
+                                </button>
+                                <button class="gradient-bg text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity duration-200" data-event="click:addToCart">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2" data-bind="product.name" data-mock="true">Traditional Gold Jumkas</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2" data-bind="product.reviewCount" data-mock="true">(56 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-gray-900" data-bind="product.price" data-mock="true">₹899</span>
+                                <span class="text-sm text-gray-500 line-through" data-bind="product.originalPrice" data-mock="true">₹1,299</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium" data-mock="true">31% off</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 4 -->
+                <div class="product-card group cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <!-- Designer saree -->
+                        <img src="https://pixabay.com/get/g7bd11c6ad35a5e87a680ed54fb7a85b02f1f09882d4ee393861d47872f0497af8820d0a67a62cce27b0f6f24da2a0785db9be3119d409431d5715f9b9141cd1d_1280.jpg" alt="Designer embroidered saree in pink" class="product-image w-full h-80 object-cover" data-mock="true" />
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white text-gray-600 hover:text-red-500 p-2 rounded-full shadow-md transition-colors duration-200" data-event="click:addToWishlist">
+                                <i class="far fa-heart text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <div class="space-x-2">
+                                <button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200" data-event="click:quickView">
+                                    Quick View
+                                </button>
+                                <button class="gradient-bg text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity duration-200" data-event="click:addToCart">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2" data-bind="product.name" data-mock="true">Designer Embroidered Saree</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2" data-bind="product.reviewCount" data-mock="true">(67 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-gray-900" data-bind="product.price" data-mock="true">₹4,599</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 5 -->
+                <div class="product-card group cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <!-- Hair accessories -->
+                        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" alt="Traditional hair clips and bands collection" class="product-image w-full h-80 object-cover" data-mock="true" />
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white text-gray-600 hover:text-red-500 p-2 rounded-full shadow-md transition-colors duration-200" data-event="click:addToWishlist">
+                                <i class="far fa-heart text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <div class="space-x-2">
+                                <button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200" data-event="click:quickView">
+                                    Quick View
+                                </button>
+                                <button class="gradient-bg text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity duration-200" data-event="click:addToCart">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2" data-bind="product.name" data-mock="true">Hair Accessory Set</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2" data-bind="product.reviewCount" data-mock="true">(34 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-gray-900" data-bind="product.price" data-mock="true">₹599</span>
+                                <span class="text-sm text-gray-500 line-through" data-bind="product.originalPrice" data-mock="true">₹899</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium" data-mock="true">33% off</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 6 -->
+                <div class="product-card group cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden">
+                        <!-- Handloom saree -->
+                        <img src="https://pixabay.com/get/g3e98076e6c809180194741a0b9780bf0f803ed470d1d68e89ba99a770d0a6e9aa04478d72ab9b7aed8a16a2dfabc4b3044e34778c623da703be9fa758a820838_1280.jpg" alt="Traditional handloom saree in earth tones" class="product-image w-full h-80 object-cover" data-mock="true" />
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded-full" data-mock="true">Handloom</span>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="bg-white text-gray-600 hover:text-red-500 p-2 rounded-full shadow-md transition-colors duration-200" data-event="click:addToWishlist">
+                                <i class="far fa-heart text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <div class="space-x-2">
+                                <button class="bg-white text-gray-900 px-4 py-2 rounded-lg font-medium text-sm hover:bg-gray-100 transition-colors duration-200" data-event="click:quickView">
+                                    Quick View
+                                </button>
+                                <button class="gradient-bg text-white px-4 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity duration-200" data-event="click:addToCart">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg text-gray-900 mb-2" data-bind="product.name" data-mock="true">Handloom Heritage Saree</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2" data-bind="product.reviewCount" data-mock="true">(92 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl font-bold text-gray-900" data-bind="product.price" data-mock="true">₹2,499</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP -->
+            
+            <div class="text-center mt-12">
+                <button class="gradient-bg text-white px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity duration-200" data-event="click:viewAllProducts">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BestSellers -->
+    
+    <!-- @COMPONENT: CustomerReviews [horizontal scrolling reviews] -->
+    <section class="py-16 lg:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl lg:text-4xl font-bold text-gray-900 mb-4" data-mock="true">
+                    What Our Customers Say
+                </h2>
+                <p class="text-lg text-gray-600" data-mock="true">
+                    Stories from our Kiki's Kart family
+                </p>
+            </div>
+            
+            <div class="flex space-x-6 overflow-x-auto review-scroll pb-4">
+                <!-- Review 1 -->
+                <div class="flex-none w-80 bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6" data-mock="true">
+                        "The silk saree I ordered exceeded my expectations! The quality is exceptional and the colors are exactly as shown. Perfect for my sister's wedding."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold" data-mock="true">
+                            P
+                        </div>
+                        <div class="ml-3">
+                            <p class="font-semibold text-gray-900" data-mock="true">Priya Sharma</p>
+                            <p class="text-sm text-gray-500" data-mock="true">Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="flex-none w-80 bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6" data-mock="true">
+                        "Love the cotton sarees collection! They're so comfortable for daily wear and the designs are beautiful. Fast delivery too!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold" data-mock="true">
+                            A
+                        </div>
+                        <div class="ml-3">
+                            <p class="font-semibold text-gray-900" data-mock="true">Anita Mehta</p>
+                            <p class="text-sm text-gray-500" data-mock="true">Delhi</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="flex-none w-80 bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6" data-mock="true">
+                        "The jumkas are absolutely gorgeous! Perfect finishing and they match beautifully with traditional outfits. Highly recommend!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold" data-mock="true">
+                            R
+                        </div>
+                        <div class="ml-3">
+                            <p class="font-semibold text-gray-900" data-mock="true">Riya Gupta</p>
+                            <p class="text-sm text-gray-500" data-mock="true">Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CustomerReviews -->
+    
+    <!-- @COMPONENT: AboutSection [brand story with illustration] -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-serif text-3xl lg:text-4xl font-bold text-gray-900 mb-6" data-mock="true">
+                        Our Story
+                    </h2>
+                    <p class="text-lg text-gray-700 mb-6" data-mock="true">
+                        At Kiki's Kart, we believe that tradition and trend can beautifully coexist. Our carefully curated collection celebrates the timeless elegance of Indian fashion while embracing contemporary style sensibilities.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6" data-mock="true">
+                        From luxurious silk sarees that tell stories of heritage craftsmanship to comfortable cotton drapes perfect for modern life, every piece in our collection is chosen with love and attention to detail.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-8" data-mock="true">
+                        We're not just selling clothes; we're preserving culture, supporting artisans, and helping you celebrate your unique style story.
+                    </p>
+                    <button class="gradient-bg text-white px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity duration-200" data-event="click:readMoreAbout">
+                        Read More About Us
+                    </button>
+                </div>
+                <div class="relative">
+                    <!-- Traditional Indian textile artisan at work -->
+                    <img src="https://pixabay.com/get/g6f6036f3c977258c953c0a59e5aa03d756b26f1be0201c50444bb646f940780292ce5e3f9e337810fb8c382956b9039b9b676a026532f203ecb3b771608eb6a0_1280.jpg" alt="Traditional Indian textile artisan weaving beautiful fabrics" class="rounded-2xl shadow-2xl" data-mock="true" />
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 gradient-bg rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-heart text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+    
+    <!-- @COMPONENT: NewsletterSection [email signup with social proof] -->
+    <section class="py-16 lg:py-24 gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-serif text-3xl lg:text-4xl font-bold mb-6" data-mock="true">
+                    Join Kiki's Circle
+                </h2>
+                <p class="text-lg opacity-90 mb-8" data-mock="true">
+                    Be the first to know about new collections, exclusive offers, and styling tips. Join our community of fashion-forward women who appreciate timeless elegance.
+                </p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 justify-center mb-8" data-event="submit:subscribeNewsletter">
+                    <input 
+                        type="email" 
+                        placeholder="Enter your email address" 
+                        class="flex-1 max-w-md px-6 py-4 rounded-xl text-gray-900 focus:ring-2 focus:ring-white focus:outline-none" 
+                        required 
+                        data-mock="true"
+                    />
+                    <button 
+                        type="submit" 
+                        class="bg-white text-primary-500 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors duration-200"
+                    >
+                        Subscribe
+                    </button>
+                </form>
+                
+                <p class="text-sm opacity-75" data-mock="true">
+                    Join 10,000+ happy customers • Unsubscribe anytime
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: NewsletterSection -->
+    
+    <!-- @COMPONENT: Footer [horizontal layout with navigation, social, newsletter] -->
+    <footer id="contact" class="bg-gray-900 text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand Section -->
+                <div class="lg:col-span-1">
+                    <div class="mb-6">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" alt="Kiki's Kart Logo" class="h-10 w-auto mb-4" data-mock="true" data-implementation="Use provided logo asset in white/light version" />
+                        <p class="text-gray-400 mb-4" data-mock="true">
+                            Where Tradition Meets Trend. Discover timeless Indian fashion that celebrates your unique style.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4" data-mock="true">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Sarees</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Accessories</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Support -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4" data-mock="true">Customer Support</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Shipping Info</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Returns & Exchanges</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">FAQs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200" data-mock="true">Care Instructions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Connect With Us -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4" data-mock="true">Connect With Us</h3>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="bg-gray-800 p-3 rounded-full hover:bg-primary-500 transition-colors duration-200" data-event="click:openInstagram">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-3 rounded-full hover:bg-primary-500 transition-colors duration-200" data-event="click:openFacebook">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-3 rounded-full hover:bg-green-500 transition-colors duration-200" data-event="click:openWhatsApp">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                    <div class="text-sm space-y-2">
+                        <p data-mock="true">📧 hello@kikiskart.com</p>
+                        <p data-mock="true">📞 +91 98765 43210</p>
+                        <p data-mock="true">🕐 Mon-Sat: 10 AM - 7 PM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-sm text-gray-400" data-mock="true">
+                    © 2024 Kiki's Kart. All rights reserved. Made with ❤️ for traditional fashion lovers.
+                </p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors duration-200" data-mock="true">Privacy Policy</a>
+                    <a href="#" class="text-sm text-gray-400 hover:text-white transition-colors duration-200" data-mock="true">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+    
+    <!-- Cart Sidebar (Hidden by default) -->
+    <!-- @COMPONENT: CartSidebar [sliding cart drawer] -->
+    <div id="cartSidebar" class="fixed inset-y-0 right-0 w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50" data-implementation="Cart functionality with state management">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-lg">Shopping Cart</h3>
+                <button class="text-gray-400 hover:text-gray-600" data-event="click:closeCart">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="p-6">
+            <p class="text-gray-500 text-center" data-mock="true">Your cart is empty</p>
+            <!-- Cart items will be populated here -->
+        </div>
+    </div>
+    <!-- @END_COMPONENT: CartSidebar -->
+    
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe sections for animations
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Mobile menu toggle
+            // TODO: Implement mobile menu functionality
+
+            // Cart sidebar toggle
+            // TODO: Implement cart sidebar functionality with state management
+
+            // Search functionality
+            // TODO: Implement search with filters and product data
+
+            // Product interactions
+            // TODO: Implement add to cart, wishlist, and quick view functionality
+
+            // Newsletter subscription
+            // TODO: Implement email subscription with validation and API integration
+        })();
+    </script>
+</body>
+</html>

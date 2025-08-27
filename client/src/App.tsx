@@ -38,8 +38,30 @@ function App() {
       <TooltipProvider>
         <div className="min-h-screen bg-gray-50">
           {/* Announcement Bar */}
-          <div className="brand-gradient text-white text-center py-2 text-sm">
-            <p>✨ Free shipping on orders over ₹999 | Use code: TRADITION15 for 15% off</p>
+          <div className="brand-gradient text-white text-center py-2 text-sm overflow-hidden relative">
+            <div 
+              className="whitespace-nowrap inline-block animate-marquee"
+              style={{ paddingLeft: '100%' }}
+            >
+              <p style={{ margin: 0, display: 'inline-block' }}>
+                ✨ Free shipping on orders over ₹999 | Use code: TRADITION15 for 15% off
+              </p>
+            </div>
+            
+            {/* CSS animation for marquee effect */}
+            <style>{`
+              @keyframes marquee {
+                0% {
+                  transform: translateX(0);
+                }
+                100% {
+                  transform: translateX(-100%);
+                }
+              }
+              .animate-marquee {
+                animation: marquee 15s linear infinite;
+              }
+            `}</style>
           </div>
           
           <Header />

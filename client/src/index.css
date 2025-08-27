@@ -4,6 +4,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ✅ Load TAN Pearl locally from /public/assets/ */
+ @font-face {
+   font-family: 'TAN Pearl';
+   src: url('/assets/tan-pearl.ttf') format('truetype');
+   font-weight: normal;
+   font-style: normal;
+ }
+
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(210, 25%, 7.8431%);
@@ -40,6 +48,7 @@
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Playfair Display', serif;
   --font-mono: Menlo, monospace;
+  --font-tan-pearl: 'TAN Pearl', serif;
   --radius: 1.3rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(221, 100%, 53% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(221, 100%, 53% / 0.00);
